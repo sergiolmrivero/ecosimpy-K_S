@@ -12,3 +12,6 @@ results/**/*.png
 
 # rewritten by run_model.py with the absolute paths of this folder
 config.json
+
+# copyrighted paper (kept locally, not distributed)
+papers/1-s2.0-S016518891000148X-main.pdf
