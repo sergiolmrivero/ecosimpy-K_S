@@ -1,0 +1,88 @@
+{
+  "simulation_name": "ks_model",
+  "model_name": "Schumpeter meeting Keynes (Dosi, Fagiolo and Roventini, 2010)",
+  "simulation_parameters": {
+    "parallel_runs": 4,
+    "seed": 42
+  },
+  "schedule": {
+    "KSEventSchedule": {
+      "schedule_type": "EventSchedule",
+      "ticks": false,
+      "sampling": true,
+      "tie_break": "random",
+      "execution": "serial"
+    }
+  },
+  "spaces": {
+    "Labor_Market": {
+      "space_type": "LaborMarket",
+      "has_observer": true
+    },
+    "Capital_Market": {
+      "space_type": "CapitalMarket",
+      "has_observer": true
+    },
+    "Consumption_Market": {
+      "space_type": "ConsumptionMarket",
+      "has_observer": true
+    },
+    "Credit_Market": {
+      "space_type": "CreditMarket",
+      "has_observer": true
+    },
+    "National_Accounts": {
+      "space_type": "NationalAccounts",
+      "has_observer": true
+    },
+    "Macro": {
+      "space_type": "MacroEconomy",
+      "has_observer": true
+    }
+  },
+  "agents": {
+    "KG": {
+      "agent_type": "KGFirm",
+      "agent_spaces": {
+        "Labor_Market": true,
+        "Capital_Market": true,
+        "Credit_Market": true,
+        "National_Accounts": true
+      },
+      "no_of_agents": 50,
+      "has_observer": true
+    },
+    "CG": {
+      "agent_type": "CGFirm",
+      "agent_spaces": {
+        "Labor_Market": true,
+        "Capital_Market": true,
+        "Consumption_Market": true,
+        "Credit_Market": true,
+        "National_Accounts": true
+      },
+      "no_of_agents": 200,
+      "has_observer": true
+    },
+    "HH": {
+      "agent_type": "Household",
+      "agent_spaces": {
+        "Labor_Market": true,
+        "Consumption_Market": true,
+        "Credit_Market": true,
+        "National_Accounts": true
+      },
+      "no_of_agents": 500,
+      "has_observer": true
+    },
+    "GOV": {
+      "agent_type": "Government",
+      "agent_spaces": {
+        "Credit_Market": true,
+        "National_Accounts": true
+      },
+      "no_of_agents": 1,
+      "has_observer": true
+    }
+  }
+}

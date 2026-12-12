@@ -1,0 +1,12 @@
+{
+    "Description": "Configuration file for the K+S model (EcoSimpy)",
+    "Version": "0.1.0",
+    "License": "GPL-3.0",
+    "paths": {
+        "app": "/home/rivero/Dropbox/Workspace_Current/Projects/Apps/EcoSim/EcoSimpy_dev/models/K_S/",
+        "runs": "/home/rivero/Dropbox/Workspace_Current/Projects/Apps/EcoSim/EcoSimpy_dev/models/K_S/runs/",
+        "results": "/home/rivero/Dropbox/Workspace_Current/Projects/Apps/EcoSim/EcoSimpy_dev/models/K_S/results/",
+        "models": "/home/rivero/Dropbox/Workspace_Current/Projects/Apps/EcoSim/EcoSimpy_dev/models/K_S/models/",
+        "scenarios": "/home/rivero/Dropbox/Workspace_Current/Projects/Apps/EcoSim/EcoSimpy_dev/models/K_S/scenarios/"
+    }
+}

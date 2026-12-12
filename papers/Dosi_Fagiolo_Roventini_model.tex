@@ -1,0 +1,485 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\geometry{margin=2.2cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+
+\title{Modelo Schumpeter meeting Keynes\\Equações, eventos e variáveis}
+\author{Extração do artigo de Dosi, Fagiolo e Roventini (2010)}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Este documento apresenta as equações principais, a sequência de eventos em cada período e
+os conjuntos de parâmetros e variáveis do modelo descrito no artigo
+\emph{Schumpeter meeting Keynes: A policy-friendly model of endogenous growth and business cycles}.
+\end{abstract}
+
+\section{Descrição geral}
+
+O modelo considera um setor produtor de máquinas com $F_1$ firmas, um setor de bens de consumo
+com $F_2$ firmas, $L^S$ trabalhadores e um setor público. Cada período contém decisões
+sequenciais das firmas e dos agentes públicos.
+
+\section{Agentes econômicos e mercados}
+
+\subsection{Agentes econômicos}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{9.4cm}}
+\caption{Agentes econômicos representados no modelo.}\label{tab:agentes}\\
+\toprule
+\textbf{Agente} & \textbf{Função no modelo}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Agente} & \textbf{Função no modelo}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Firmas produtoras de bens de capital & Realizam P\&D, inovam e imitam, produzem máquinas heterogêneas,
+fixam preços e escolhem a tecnologia a fabricar.\\
+Firmas entrantes de bens de capital & Entram com tecnologia sorteada de uma distribuição Beta em relação à
+tecnologia da fronteira.\\
+Firmas produtoras de bens de consumo & Planejam produção e estoques, investem em máquinas,
+contratam trabalhadores, fixam preços e disputam participação de mercado.\\
+Firmas entrantes de bens de consumo & Entram com menor capital inicial e ativos líquidos sorteados de
+distribuições Uniformes.\\
+Trabalhadores e consumidores & Disponibilizam trabalho exógeno $L^S$, recebem salários ou subsídios
+de desemprego e determinam o consumo agregado.\\
+Setor público & Cobra impostos sobre firmas e trabalhadores, paga benefícios de desemprego
+e administra as políticas fiscais e de demanda agregada.\\
+\end{longtable}
+
+Não existe um agente bancário separado no modelo. O mercado financeiro aparece como uma restrição:
+os recursos próprios das firmas são complementados por empréstimos, sujeitos à taxa de juros $r$
+e à razão máxima dívida/vendas $L$.
+
+\subsection{Mercados representados}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{9.4cm}}
+\caption{Mercados representados no modelo.}\label{tab:mercados}\\
+\toprule
+\textbf{Mercado} & \textbf{Representação no modelo}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Mercado} & \textbf{Representação no modelo}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Mercado de trabalho & Reúne demanda por trabalho das duas indústrias, oferta exógena $L^S$, emprego
+$L$, salários $w$ e desemprego $U$. Não é um mercado Walrasiano.\\
+Mercado de bens de capital & Firmas ofertantes divulgam máquinas a um subconjunto imperfeito de
+compradores; os consumidores de máquinas escolhem entre preço e produtividade.\\
+Mercado de bens de consumo & Mercado imperfeitamente competitivo em que participações de mercado
+evoluem com preço e demanda não atendida.\\
+Mercado financeiro/crédito & Recursos internos e dívida financiam produção e investimento, sujeitos
+a juros, racionamento e proporção máxima dívida/vendas. Não há banco como agente explícito.\\
+Sistema fiscal & Impostos sobre lucros e salários e subsídios aos desempregados constituem
+o mecanismo de política fiscal, mas não um mercado formal.\\
+\end{longtable}
+
+\subsection{Vinculação das equações aos agentes e mercados}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{5.1cm} >{\raggedright\arraybackslash}p{8.5cm}}
+\caption{Associação entre equações, agentes e mercados.}\label{tab:eq-agentes}\\
+\toprule
+\textbf{Equações} & \textbf{Agente ou mercado associado}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Equações} & \textbf{Agente ou mercado associado}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\eqref{eq:custo-capital}--\eqref{eq:preco-capital} &
+Firmas de bens de capital: custo unitário e formação de preço.\\
+\eqref{eq:custo-consumo-machine} &
+Relação entre firmas de capital e firmas de consumo: custo unitário associado a uma máquina.\\
+\eqref{eq:rd}--\eqref{eq:rd-divisao} &
+Firmas de bens de capital: P\&D e alocação entre inovação e imitação.\\
+\eqref{eq:prob-inovacao}--\eqref{eq:prob-imitacao} &
+Processos internos de busca das firmas de capital; não constituem um mercado de tecnologia.\\
+\eqref{eq:novo-tecnologia}--\eqref{eq:escolha-maquina} &
+Firmas de capital e mercado de bens de capital: geração tecnológica e escolha da máquina.\\
+\eqref{eq:demanda-esperada}--\eqref{eq:producao-desejada} &
+Firmas de bens de consumo: formação adaptativa de demanda e planejamento da produção.\\
+\eqref{eq:investimento-expansao}--\eqref{eq:investimento-bruto} &
+Firmas de consumo e mercado de bens de capital: expansão, substituição e agregação do investimento.\\
+\eqref{eq:preco-consumo}--\eqref{eq:markup} &
+Firmas de bens de consumo: custo, markup variável e preço.\\
+\eqref{eq:competitividade-firma}--\eqref{eq:replicador} &
+Mercado de bens de consumo: competitividade, participação de mercado e dinâmica de entrada e saída.\\
+\eqref{eq:lucro}--\eqref{eq:ativos-liquidos} &
+Firmas de consumo e mercado financeiro: lucros, dívida e ativos líquidos.\\
+\eqref{eq:emprego} &
+Mercado de trabalho: encontro imperfeito entre demanda agregada e oferta exógena.\\
+\eqref{eq:salario} &
+Mercado de trabalho, trabalhadores e firmas: indexação salarial institucional e de mercado.\\
+\eqref{eq:consumo} &
+Trabalhadores empregados e desempregados, consumidores e setor público.\\
+\eqref{eq:contas-nacionais} &
+Agregação macroeconômica que relaciona os setores, agentes e mercados do modelo.\\
+\end{longtable}
+
+\noindent O P\&D não é modelado como mercado, e não há um mercado autônomo de tecnologia:
+inovação e imitação são processos internos das firmas de bens de capital.
+
+\section{Sequência de eventos em cada período}
+
+\begin{enumerate}[leftmargin=*]
+  \item As firmas produtoras de máquinas realizam P\&D, buscando descobrir novos produtos e
+  técnicas de produção mais eficientes e imitar tecnologias e produtos de concorrentes.
+  \item As firmas de bens de capital divulgam suas máquinas aos produtores de bens de consumo.
+  \item As firmas de bens de consumo decidem quanto produzir e investir. Se o investimento é
+  positivo, escolhem o fornecedor e enviam seus pedidos.
+  \item Nas duas indústrias, as firmas contratam trabalhadores de acordo com os planos de
+  produção e iniciam a produção.
+  \item Abre-se o mercado imperfeitamente competitivo de bens de consumo. As participações de
+  mercado evoluem conforme a competitividade baseada em preço e demanda não atendida.
+  \item Ocorrem entrada e saída. Firmas com participação próxima de zero ou ativos líquidos
+  negativos deixam o mercado e são substituídas por novas firmas.
+  \item As máquinas solicitadas no início do período são entregues e passam a integrar o
+  estoque de capital em $t+1$.
+\end{enumerate}
+
+Ao final de cada período, os agregados --- produto, investimento, emprego e outros --- são
+calculados somando as respectivas variáveis microeconômicas.
+
+\section{Equações do modelo}
+
+\subsection{Indústria de bens de capital}
+
+A tecnologia da firma $i$ de bens de capital é $(A_i^t,B_i^t)$, em que $A_i^t$ é a
+produtividade do trabalho da máquina fabricada para o setor de consumo e $B_i^t$ é a
+produtividade do processo produtivo da própria firma.
+
+\begin{equation}
+c_i(t)=\frac{w(t)}{B_i^t},
+\label{eq:custo-capital}
+\end{equation}
+\begin{equation}
+p_i(t)=\left(1+m_1\right)c_i(t),
+\label{eq:preco-capital}
+\end{equation}
+\begin{equation}
+c(A_i^t,t)=\frac{w(t)}{A_i^t}.
+\label{eq:custo-consumo-machine}
+\end{equation}
+
+O gasto em P\&D é uma fração $\nu$ das vendas anteriores:
+\begin{equation}
+RD_i(t)=\nu S_i(t-1).
+\label{eq:rd}
+\end{equation}
+
+O P\&D é dividido entre inovação e imitação por meio de $\chi$:
+\begin{equation}
+IN_i(t)=\chi RD_i(t),\qquad IM_i(t)=\left(1-\chi\right)RD_i(t).
+\label{eq:rd-divisao}
+\end{equation}
+
+A probabilidade de acesso à inovação é uma função Bernoulli adaptativa:
+\begin{equation}
+y_i^{in}(t)=1-e^{-z_1IN_i(t)}.
+\label{eq:prob-inovacao}
+\end{equation}
+
+Quando ocorre inovação, a tecnologia candidata é dada por
+\begin{equation}
+A_i^{in}(t)=A_i^t\left(1+\xi_i^A(t)\right),
+\qquad
+B_i^{in}(t)=B_i^t\left(1+\xi_i^B(t)\right),
+\label{eq:novo-tecnologia}
+\end{equation}
+em que $\xi_i^A(t)$ e $\xi_i^B(t)$ são sorteios independentes de uma distribuição Beta
+$\operatorname{Beta}(a_1,b_1)$.
+
+A probabilidade de acesso à imitação é
+\begin{equation}
+y_i^{im}(t)=1-e^{-z_2IM_i(t)}.
+\label{eq:prob-imitacao}
+\end{equation}
+
+A máquina selecionada pela firma de bens de capital minimiza o trade-off entre preço e
+eficiência:
+\begin{equation}
+\min_h\left[p_i^h(t)+\beta c(A_i^h,t)\right],
+\qquad h\in\{t,in,im\}.
+\label{eq:escolha-maquina}
+\end{equation}
+
+\subsection{Indústria de bens de consumo}
+
+A demanda esperada da firma $j$ é formada adaptativamente:
+\begin{equation}
+D_j^e(t)=f\left(D_j(t-1),D_j(t-2),\ldots,D_j(t-h)\right).
+\label{eq:demanda-esperada}
+\end{equation}
+
+A produção desejada leva em conta estoques desejados e existentes:
+\begin{equation}
+Q_j^d(t)=D_j^e(t)+N_j^d(t)-N_j(t-1),
+\qquad
+N_j^d(t)=\iota D_j^e(t).
+\label{eq:producao-desejada}
+\end{equation}
+
+O investimento de expansão é
+\begin{equation}
+E_j^{d}(t)=K_j^d(t)-K_j(t).
+\label{eq:investimento-expansao}
+\end{equation}
+
+Uma máquina $A_i^t$ do conjunto $X_j(t)$ é substituída segundo o período de retorno do
+investimento:
+\begin{equation}
+RS_j(t)=
+\left\{
+A_i^t\in X_j(t):
+\frac{p^*(t)}{c(A_i^t,t)-c^*(t)}\leq b
+\right\}.
+\label{eq:substituicao}
+\end{equation}
+Máquinas com idade superior a $Z$ períodos também são retiradas.
+
+O investimento bruto é a soma do investimento de expansão e de substituição:
+\begin{equation}
+I_j(t)=E_j^d(t)+R_j(t),
+\qquad
+I(t)=\sum_j I_j(t).
+\label{eq:investimento-bruto}
+\end{equation}
+
+A produtividade média e o custo unitário da firma determinam o preço. Com markup variável,
+\begin{equation}
+p_j(t)=\left(1+\mu_j(t)\right)c_j(t).
+\label{eq:preco-consumo}
+\end{equation}
+A variação do markup depende da evolução da participação de mercado:
+\begin{equation}
+\mu_j(t)=
+\mu_j(t-1)
+\left[
+1+\upsilon\frac{f_j(t-1)-f_j(t-2)}{f_j(t-2)}
+\right],
+\qquad 0\leq\upsilon\leq1.
+\label{eq:markup}
+\end{equation}
+
+O nível de competitividade da firma combina preço e demanda não atendida:
+\begin{equation}
+E_j(t)=-\omega_1p_j(t)-\omega_2l_j(t),
+\qquad \omega_1,\omega_2>0.
+\label{eq:competitividade-firma}
+\end{equation}
+
+A competitividade média do setor é ponderada pelas participações de mercado:
+\begin{equation}
+E(t)=\sum_{j=1}^{F_2}E_j(t)f_j(t-1).
+\label{eq:competitividade-media}
+\end{equation}
+
+As participações de mercado seguem uma dinâmica quase-replicadora:
+\begin{equation}
+f_j(t)=f_j(t-1)
+\left[
+1+\chi_f\frac{E_j(t)-E(t)}{E(t)}
+\right],
+\qquad \chi_f>0.
+\label{eq:replicador}
+\end{equation}
+
+Os lucros da firma são
+\begin{equation}
+\Pi_j(t)=S_j(t)-c_j(t)Q_j(t)-r\,Deb_j(t),
+\label{eq:lucro}
+\end{equation}
+em que $S_j(t)=p_j(t)D_j(t)$.
+
+A evolução dos ativos líquidos é
+\begin{equation}
+NW_j(t)=NW_j(t-1)+\Pi_j(t)-c_j^I(t),
+\label{eq:ativos-liquidos}
+\end{equation}
+em que $c_j^I(t)$ é a parcela financiada internamente pelo investimento.
+
+\subsection{Mercado de trabalho, consumo e contas públicas}
+
+A demanda agregada de trabalho é a soma das demandas dos setores de bens de capital e de bens
+de consumo. O emprego agregado é
+\begin{equation}
+L(t)=\min\{LD(t),L^S\}.
+\label{eq:emprego}
+\end{equation}
+
+A taxa salarial é determinada pela indexação à produtividade média, ao índice de preços ao
+consumidor e à taxa de desemprego:
+\begin{equation}
+w(t)=w(t-1)+
+1+c_1\frac{\Delta AB(t)}{AB(t-1)}
++c_2\frac{\Delta cpi(t)}{cpi(t-1)}
++c_3\frac{\Delta U(t)}{U(t-1)}.
+\label{eq:salario}
+\end{equation}
+
+A conta de consumo agregado é
+\begin{equation}
+C(t)=w(t)LD(t)+w^u(t)\left(L^S-LD(t)\right),
+\qquad
+w^u(t)=jw(t).
+\label{eq:consumo}
+\end{equation}
+
+Por fim, a identidade de contas nacionais é
+\begin{equation}
+\sum_{i=1}^{F_1}Q_i(t)+\sum_{j=1}^{F_2}Q_j(t)
+=Y(t)\equiv C(t)+I(t)+\Delta N(t).
+\label{eq:contas-nacionais}
+\end{equation}
+
+\section{Parâmetros de referência}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{8.5cm} >{\centering\arraybackslash}p{2.2cm} >{\centering\arraybackslash}p{2.2cm}}
+\caption{Parâmetros do cenário de referência.}\label{tab:parametros}\\
+\toprule
+\textbf{Descrição} & \textbf{Símbolo} & \textbf{Valor}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Descrição} & \textbf{Símbolo} & \textbf{Valor}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Número de firmas no setor de bens de capital & $F_1$ & 50\\
+Número de firmas no setor de bens de consumo & $F_2$ & 200\\
+Propensão de investimento em P\&D & $\nu$ & 0,04\\
+Alocação de P\&D à busca inovadora & $\chi$ & 0,50\\
+Capacidade de busca das firmas & $z_{1,2}$ & 0,30\\
+Parâmetros Beta do processo de inovação & $(a_1,b_1)$ & $(3,3)$\\
+Suporte Beta do processo de inovação & $[\underline{x}_1,\overline{x}_1]$ & $[-0,15;\;0,15]$\\
+Parâmetro da amostra de novos clientes & $\gamma$ & 0,50\\
+Markup das firmas de bens de capital & $m_1$ & 0,04\\
+Estoques desejados & $\iota$ & 0,10\\
+Período de retorno & $\beta$ & 3\\
+Vida física das máquinas & $Z$ & 20\\
+Coeficiente de ajuste do markup & $\upsilon$ & 0,04\\
+Pesos de competitividade & $\omega_{1,2}$ & 1\\
+Coeficiente da dinâmica replicadora & $\chi_f$ & 1\\
+Razão máxima dívida/vendas & $L$ & 2\\
+Taxa de juros & $r$ & 0,01\\
+Suporte Uniforme do capital de entrantes & $[f_1,f_2]$ & $[0,10;\;0,90]$\\
+Suporte Uniforme dos ativos líquidos de entrantes & $[f_3,f_4]$ & $[0,10;\;0,90]$\\
+Parâmetros Beta da tecnologia de entrantes & $(a_2,b_2)$ & $(2,4)$\\
+Peso da variação da produtividade média no salário & $c_1$ & 1\\
+Peso da variação do índice de preços no salário & $c_2$ & 0\\
+Peso da variação do desemprego no salário & $c_3$ & 0\\
+Alíquota de impostos & $t_r$ & 0,10\\
+Taxa do subsídio de desemprego & $j$ & 0,40\\
+\end{longtable}
+
+\section{Variáveis do modelo}
+
+\begin{longtable}{>{\centering\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{11.8cm}}
+\caption{Variáveis microeconômicas e macroeconômicas utilizadas no modelo.}\label{tab:variaveis}\\
+\toprule
+\textbf{Símbolo} & \textbf{Descrição}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Símbolo} & \textbf{Descrição}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$A_i^t$ & Produtividade da máquina de vintagem $t$ produzida pela firma $i$; qualidade/produtividade do produto de capital.\\
+$B_i^t$ & Produtividade do processo produtivo da firma $i$ de bens de capital.\\
+$A_i^{in},B_i^{in}$ & Tecnologia candidata obtida por inovação.\\
+$A_i^{im},B_i^{im}$ & Tecnologia candidata obtida por imitação.\\
+$w$ & Taxa salarial nominal ou real utilizada pelo modelo.\\
+$c_i,c(A_i^t,t)$ & Custo unitário da firma de capital e custo unitário associado à máquina no setor de consumo.\\
+$p_i,p_j$ & Preço das máquinas e preço dos bens de consumo.\\
+$S_i,S_j$ & Vendas da firma de capital e da firma de consumo.\\
+$RD_i,IN_i,IM_i$ & Gasto em P\&D e partes destinadas à inovação e à imitação.\\
+$D_j^e,D_j$ & Demanda esperada e demanda efetivamente enfrentada pela firma $j$.\\
+$Q_j^d,Q_j,Q_i$ & Produção desejada e produção efetiva das firmas.\\
+$N_j^d,N_j,\Delta N$ & Estoque desejado, estoque efetivo e variação agregada de estoques.\\
+$K_j,K_j^d$ & Estoque de capital efetivo e desejado da firma de consumo.\\
+$E_j^d,I_j,I$ & Investimento desejado de expansão, investimento bruto da firma e investimento agregado.\\
+$X_j,RS_j,R_j$ & Conjunto de vintagens da firma, máquinas substituídas e investimento de substituição.\\
+$p^*,c^*$ & Preço e custo unitário das máquinas novas consideradas na substituição.\\
+$\mu_j,c_j$ & Markup variável e custo médio unitário da firma de consumo.\\
+$f_j$ & Participação de mercado da firma de consumo.\\
+$E_j,E$ & Competitividade da firma e competitividade média do setor.\\
+$l_j$ & Demanda não atendida da firma no período anterior.\\
+$\Pi_j$ & Lucro da firma de consumo.\\
+$Deb_j$ & Estoque de dívida da firma de consumo.\\
+$NW_j$ & Ativos líquidos da firma.\\
+$LD,L^S,L$ & Demanda agregada de trabalho, oferta agregada exógena e emprego agregado.\\
+$U$ & Taxa de desemprego.\\
+$AB$ & Produtividade média do trabalho.\\
+$cpi$ & Índice de preços ao consumidor.\\
+$w^u$ & Subsídio pago ao trabalhador desempregado.\\
+$C$ & Consumo agregado.\\
+$Y$ & Produto agregado.\\
+\end{longtable}
+
+\section{Variáveis usadas na calibração e validação empírica}
+
+A validação usa séries agregadas e distribuição de características das firmas. A tabela a seguir
+resume os principais observáveis mencionados no artigo. Os valores referem-se ao cenário
+de referência com 100 repetições de Monte Carlo e horizonte econométrico $T=600$.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{8.8cm} >{\raggedleft\arraybackslash}p{1.7cm}}
+\caption{Principais variáveis observáveis empregadas na calibração e validação.}\label{tab:calibracao}\\
+\toprule
+\textbf{Variável} & \textbf{Estatística ou uso de calibração} & \textbf{Valor de referência}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Variável} & \textbf{Estatística ou uso de calibração} & \textbf{Valor de referência}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Produto $Y$ & Taxa média de crescimento anualizada & 0,0254\\
+Consumo $C$ & Taxa média de crescimento anualizada & 0,0252\\
+Investimento $I$ & Taxa média de crescimento anualizada & 0,0275\\
+Produto $Y$ & Desvio-padrão do ciclo (Bpf) & 0,0809\\
+Consumo $C$ & Desvio-padrão relativo ao produto (Bpf) & 0,8389\\
+Investimento $I$ & Desvio-padrão relativo ao produto (Bpf) & 5,7880\\
+Emprego $L$ & Correlação contemporânea com o produto & 0,6692\\
+Desemprego $U$ & Correlação contemporânea com o produto & $-0,6607$\\
+Produtividade média $AB$ & Correlação contemporânea com o produto & 0,7672\\
+Preços $p_j$ & Correlação contemporânea com o produto & $-0,1645$\\
+Inflação $\pi$ & Correlação contemporânea com o produto & 0,4021\\
+Markup $\mu$ & Correlação contemporânea com o produto & $-0,2040$\\
+Vendas das firmas & Distribuições de tamanho das duas indústrias & Não normal/assimétrica\\
+Crescimento das firmas & Distribuições tent-shaped, com caudas gordas & Subbotin\\
+Produtividade das firmas & Momentos, autocorrelação e dispersão & Persistente e heterogênea\\
+Investimento/K das firmas & Frações próximas de zero e com picos & Lumps de investimento\\
+\end{longtable}
+
+\section{Nota sobre a extração}
+
+As equações \eqref{eq:custo-capital}--\eqref{eq:contas-nacionais} preservam a numeração do
+artigo original. Pequenos ajustes tipográficos foram feitos para compatibilizar os símbolos
+com \LaTeX; a fórmula do período de retorno e a terminologia do replicador foram mantidas
+segundo o texto publicado.
+
+\end{document}
