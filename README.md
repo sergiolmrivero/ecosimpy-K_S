@@ -2,6 +2,19 @@
 
 **English** | [Português](README.pt.md)
 
+[![Repository](https://img.shields.io/badge/GitHub-ecosimpy--K__S-181717?logo=github)](https://github.com/sergiolmrivero/ecosimpy-K_S)
+![Python](https://img.shields.io/badge/python-%3E%3D3.13-blue?logo=python&logoColor=white)
+[![License](https://img.shields.io/badge/license-GPL--3.0-green)](LICENSE)
+
+**Libraries:**
+[![EcoSimpy](https://img.shields.io/pypi/v/EcoSimpy?label=EcoSimpy&color=2E7D32)](https://pypi.org/project/EcoSimpy/)
+[![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)](https://numpy.org/)
+[![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)](https://pandas.pydata.org/)
+[![PyArrow](https://img.shields.io/badge/PyArrow-D22128?logo=apache&logoColor=white)](https://arrow.apache.org/docs/python/)
+[![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C)](https://matplotlib.org/)
+[![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?logo=scipy&logoColor=white)](https://scipy.org/)
+[![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)](https://jupyter.org/)
+
 Agent-based, stock-flow consistent implementation of the model of
 
 > Dosi, G., Fagiolo, G. and Roventini, A. (2010). Schumpeter meeting Keynes: A
@@ -14,6 +27,16 @@ agents in `agents/`, markets and national accounts as *spaces* in `spaces/`,
 the model in `models/model.json`, scenarios and initial values in two
 scenario files (written by `calibration/calibration.py`), and observations
 in parquet files in `runs/`.
+
+## Repository and installation
+
+Source code: <https://github.com/sergiolmrivero/ecosimpy-K_S>
+
+```bash
+git clone https://github.com/sergiolmrivero/ecosimpy-K_S.git
+cd ecosimpy-K_S
+pip install EcoSimpy numpy pandas pyarrow matplotlib scipy jupyter
+```
 
 ## How to run
 
@@ -62,12 +85,12 @@ transaction flow matrix, and (6) saves the plots in
 `results/macro_<scenario>.png`. With 600 periods and 4 runs it takes about
 30 s (both regimes).
 
-Requirements: EcoSimpy, numpy, pandas, pyarrow, matplotlib, scipy (and Jupyter for the notebook).
+Requirements: Python ≥ 3.13, [EcoSimpy](https://github.com/sergiolmrivero/EcoSimpy), numpy, pandas, pyarrow, matplotlib, scipy (and Jupyter for the notebook).
 
 ## Structure
 
 ```
-K_S/
+ecosimpy-K_S/
 ├── run_model.py              runs the model (main script)
 ├── ks_model.ipynb            notebook: execution and analysis
 ├── config.json               paths (rewritten by run_model.py)
@@ -286,4 +309,4 @@ files (written by `calibration.py`).
 
 ## License
 
-GPL-3.0
+GPL-3.0 — see [LICENSE](LICENSE).
