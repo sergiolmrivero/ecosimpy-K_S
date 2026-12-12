@@ -7,5 +7,8 @@ venv/
 # simulation outputs
 runs/*.parquet
 runs/parallel_*/
-results/*.csv
-results/*.png
+results/**/*.csv
+results/**/*.png
+
+# rewritten by run_model.py with the absolute paths of this folder
+config.json
