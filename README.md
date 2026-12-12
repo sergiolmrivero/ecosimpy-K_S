@@ -3,6 +3,7 @@
 **English** | [Português](README.pt.md)
 
 [![Repository](https://img.shields.io/badge/GitHub-ecosimpy--K__S-181717?logo=github)](https://github.com/sergiolmrivero/ecosimpy-K_S)
+[![Release](https://img.shields.io/github/v/release/sergiolmrivero/ecosimpy-K_S)](https://github.com/sergiolmrivero/ecosimpy-K_S/releases/latest)
 ![Python](https://img.shields.io/badge/python-%3E%3D3.13-blue?logo=python&logoColor=white)
 [![License](https://img.shields.io/badge/license-GPL--3.0-green)](LICENSE)
 
