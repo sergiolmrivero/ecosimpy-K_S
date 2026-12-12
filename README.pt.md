@@ -35,7 +35,7 @@ Código-fonte: <https://github.com/sergiolmrivero/ecosimpy-K_S>
 ```bash
 git clone https://github.com/sergiolmrivero/ecosimpy-K_S.git
 cd ecosimpy-K_S
-pip install EcoSimpy numpy pandas pyarrow matplotlib scipy jupyter
+pip install -r requirements.txt
 ```
 
 ## Como executar
@@ -91,6 +91,7 @@ Requisitos: Python ≥ 3.13, [EcoSimpy](https://github.com/sergiolmrivero/EcoSim
 ```
 ecosimpy-K_S/
 ├── run_model.py              execução do modelo (script principal)
+├── requirements.txt          dependências (pip install -r requirements.txt)
 ├── ks_model.ipynb            notebook: execução e análise
 ├── config.json               caminhos (reescrito por run_model.py)
 ├── models/model.json         agentes, espaços e agenda (EventSchedule)
